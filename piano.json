@@ -1,0 +1,25 @@
+{
+  "keys": "AWSEDFTGYHUJ",
+  "notes": [
+    "도",
+    "도♯",
+    "레",
+    "레♯",
+    "미",
+    "파",
+    "파♯",
+    "솔",
+    "솔♯",
+    "라",
+    "라♯",
+    "시"
+  ],
+  "unlocked": [
+    0
+  ],
+  "temporary_rhythm": "quarter",
+  "rhythms": {
+    "quarter": "4분음표"
+  },
+  "dev_unlock_all": true
+}

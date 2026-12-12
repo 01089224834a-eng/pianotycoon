@@ -1,0 +1,6 @@
+Salamander Grand Piano V2 — Yamaha C5
+Author: Alexander Holm (CC BY)
+Source and recording notes: https://github.com/Tonejs/audio/blob/master/salamander/README
+Samples: https://tonejs.github.io/audio/salamander/ (C4, Ds4, Fs4, A4, C5)
+License: https://creativecommons.org/licenses/by/3.0/
+MP3 files unchanged. Playback uses pitch adjustment, envelope and room reverb.
