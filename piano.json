@@ -21,5 +21,9 @@
   "rhythms": {
     "quarter": "4분음표"
   },
-  "dev_unlock_all": true
+  "dev_unlock_all": true,
+  "economy": {
+    "starting_cash": 0,
+    "passive_income_per_second": 0
+  }
 }

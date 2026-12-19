@@ -1,6 +1,7 @@
 extends Control
 var state
 var keys := {}
+var academy_layout := false
 @onready var performance = $Performance
 
 func _ready():
@@ -8,6 +9,14 @@ func _ready():
 		state = preload("res://game_state.gd").new()
 		add_child(state)
 	performance.state = state
+	if academy_layout:
+		$Case.academy_layout = true
+		$Case.queue_redraw()
+		$Roll.position.y = 51
+		$Roll.size.y = 220
+		$Roll.background_opacity = 0.92
+		$Roll.background_tint = Color("#231c1b")
+		$Roll.line_tint = Color("#d1aa78")
 	performance.began.connect(func(i,t):
 		keys[i].animate(true,i)
 		$Roll.start_note(i,t))
@@ -24,8 +33,10 @@ func _ready():
 		key.note = state.data.notes[i]
 		key.shortcut = state.data.keys[i]
 		key.locked = not state.unlocked(i)
-		key.position = Vector2(46+120*slot+(-33 if black else 2),300)
+		key.position = Vector2(46+120*slot+(-33 if black else 2),278 if academy_layout else 300)
 		key.size = Vector2(66,149) if black else Vector2(116,251)
+		if academy_layout:
+			key.size.y = 175 if black else 284
 		key.slope = (key.position.x+key.size.x/2-466)*0.000136
 		$Roll.lanes[i] = Vector2(key.position.x+key.size.x/2-46,40 if black else 60)
 		key.add_child(key.voice)
@@ -43,6 +54,8 @@ func sync_visibility():
 		performance.reset()
 
 func on_key(event, i):
+	if not performance.is_processing_input():
+		return
 	if event is InputEventMouseButton and event.pressed and event.button_index == MOUSE_BUTTON_LEFT:
 		performance.press(i,"mouse")
 
